@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لغتنامه عربی-فارسی | حرفه‌ای و بهینه</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            /* Light Mode Colors */
+            --bg-primary: linear-gradient(135deg, #1e1b4b 0%, #7c3aed 100%);
+            --bg-card: #ffffff;
+            --bg-input: #f8fafc;
+            --bg-hover: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-inverse: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 10px 40px -10px rgba(0,0,0,0.12);
+            --shadow-hover: 0 20px 50px -12px rgba(0,0,0,0.2);
+            
+            /* Theme Colors */
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --primary-light: #a78bfa;
+            --success: #10b981;
+            --error: #ef4444;
+            
+            /* UI */
+            --radius: 16px;
+            --radius-sm: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Mode Colors */
+            --bg-primary: linear-gradient(135deg, #0f0a1a 0%, #1e1b4b 100%);
+            --bg-card: #1e293b;
+            --bg-input: #334155;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-inverse: #1e293b;
+            --border: #475569;
+            --shadow: 0 10px 40px -10px rgba(0,0,0,0.4);
+            --shadow-hover: 0 20px 50px -12px rgba(0,0,0,0.6);
+        }
+
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+        
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 25px 15px;
+            color: var(--text-inverse);
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .header p { opacity: 0.9; font-size: 1rem; }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.15);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-50%) scale(1.05);
+        }
+        [data-theme="dark"] .theme-toggle {
+            background: rgba(0,0,0,0.2);
+        }
+        [data-theme="dark"] .theme-toggle:hover {
+            background: rgba(0,0,0,0.35);
+        }
+
+        /* Card */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .card-header h3 { font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .card-body { padding: 22px; }
+
+        /* Form */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .input-wrap { position: relative; }
+        .input-wrap i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+        input {
+            width: 100%;
+            padding: 13px 42px 13px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            direction: rtl;
+        }
+        input::placeholder { color: var(--text-secondary); }
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--bg-card);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.25);
+        }
+        input:focus + i { color: var(--primary); }
+        
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -8px rgba(124, 58, 237, 0.4);
+        }
+        .btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+        .btn .spinner {
+            width: 18px; height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+        .btn.loading .spinner { display: block; }
+        .btn.loading .btn-text { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #form-msg {
+            text-align: center;
+            margin-top: 14px;
+            padding: 11px 15px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+        #form-msg.success {
+            background: rgba(16, 185, 129, 0.15); 
+            color: var(--success); 
+            border: 1px solid rgba(16, 185, 129, 0.3); 
+            display: block;
+        }
+        #form-msg.error {
+            background: rgba(239, 68, 68, 0.15); 
+            color: var(--error); 
+            border: 1px solid rgba(239, 68, 68, 0.3); 
+            display: block;
+        }
+
+        /* Search */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 18px;
+        }
+        .search-wrap i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        .search-wrap input { padding-right: 42px; }
+
+        /* Table */
+        .table-box {
+            overflow-x: auto;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 450px;
+        }
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 14px 12px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: sticky;
+            top: 0;
+        }
+        td {
+            padding: 13px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            color: var(--text-primary);
+        }
+        tr:hover { background: var(--bg-hover); }
+        tr:last-child td { border-bottom: none; }
+        
+        .arabic {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            direction: rtl;
+        }
+        .persian {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        .loading, .empty {
+            text-align: center;
+            padding: 35px 20px;
+            color: var(--text-secondary);
+        }
+        .loading .spinner {
+            width: 36px; height: 36px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 12px;
+            display: block;
+        }
+        .empty i { font-size: 2.5rem; opacity: 0.5; margin-bottom: 12px; display: block; }
+        
+        .stats {
+            display: flex;
+            gap: 12px;
+            padding: 12px 18px;
+            background: var(--bg-input);
+            border-radius: var(--radius-sm);
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+        }
+        .stats strong { color: var(--primary); font-weight: 700; margin: 0 3px; }
+
+        /* Decorative */
+        .deco {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+            animation: float 7s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .deco:nth-child(1) { width: 280px; height: 280px; top: -80px; left: -80px; }
+        .deco:nth-child(2) { width: 180px; height: 180px; bottom: -40px; right: -40px; animation-delay: -3s; }
+        @keyframes float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-15px) scale(1.03); } }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.5rem; }
+            .theme-toggle { left: 10px; width: 40px; height: 40px; }
+            .card-body { padding: 18px; }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition: none !important; }
+        }
+
+        /* Smooth theme transition */
+        body, .card, input, td, th, .stats {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .error-row td {
+            text-align: center;
+            color: var(--error);
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="deco"></div>
+<div class="deco"></div>
+
+<div class="container">
+    
+    <!-- Header -->
+    <header class="header">
+        <h1><i class="fas fa-book-open"></i> لغتنامه عربی-فارسی</h1>
+        <p>ثبت و مرور واژگان عربی با معانی فارسی</p>
+        <button class="theme-toggle" id="themeToggle" aria-label="تغییر حالت نمایش" title="تغییر به حالت تاریک/روشن">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+    </header>
+
+    <!-- Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-plus-circle"></i> ثبت لغت جدید</h3>
+        </div>
+        <div class="card-body">
+            <form id="vocab-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="arabic">📝 لغت عربی</label>
+                        <div class="input-wrap">
+                            <input type="text" id="arabic" name="Arabic" 
+                                   placeholder="مثال: كِتَاب" required
+                                   pattern="^[\u0600-\u06FF\u200C\u200F\s\-\(\)]+$"
+                                   minlength="2" maxlength="50">
+                            <i class="fas fa-language"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="persian">📖 معنی فارسی</label>
+                        <div class="input-wrap">
+                            <input type="text" id="persian" name="Persian" 
+                                   placeholder="مثال: کتاب، نامه" required
+                                   pattern="^[\u0600-\u06FF\u200C\u200F\s\-\(\)]+$"
+                                   minlength="2" maxlength="100">
+                            <i class="fas fa-spell-check"></i>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" id="submit-btn" class="btn">
+                    <span class="btn-text"><i class="fas fa-save"></i> ثبت در دیتابیس</span>
+                    <span class="spinner"></span>
+                </button>
+            </form>
+            <div id="form-msg" role="alert"></div>
+        </div>
+    </div>
+
+    <!-- List Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-list"></i> لغات ثبت‌شده</h3>
+        </div>
+        <div class="card-body">
+            
+            <!-- Stats -->
+            <div class="stats">
+                <span>مجموع: <strong id="total-count">-</strong></span>
+                <span>•</span>
+                <span>نمایش: <strong id="visible-count">-</strong></span>
+                <span style="margin-right: auto;">آخرین به‌روزرسانی: <strong id="last-update">-</strong></span>
+            </div>
+
+            <!-- Search -->
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="جستجو در لغات یا معانی...">
+            </div>
+
+            <!-- Table -->
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">#</th>
+                            <th>📝 لغت عربی</th>
+                            <th>📖 معنی فارسی</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+
+            <!-- States -->
+            <div class="loading" id="loading-state">
+                <span class="spinner"></span>
+                <p>در حال بارگذاری...</p>
+            </div>
+            <div class="empty" id="empty-state" style="display:none;">
+                <i class="fas fa-inbox"></i>
+                <p>هنوز لغتی ثبت نشده است.</p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ======================== پیکربندی ========================
+    const CONFIG = {
+        scriptURL: 'https://script.google.com/macros/s/AKfycbyv4XCt8ma9XcMDYCQzN83gTKgA20z8KYcGZCB6II9BI3ktEdW7-TX1BIZs0WV_SMTQ/exec',
+        sheetCSV: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSgMpWBjGDBBG0wJ8vEy-GgROjmk0iesnYJwvXByRWM9wWajTWrNKRI2eJAJcuOResi6Oz7W1KqVzfH/pub?output=csv'
+    };
+
+    // ======================== عناصر DOM ========================
+    const elements = {
+        form: document.getElementById('vocab-form'),
+        formMsg: document.getElementById('form-msg'),
+        submitBtn: document.getElementById('submit-btn'),
+        tableBody: document.getElementById('table-body'),
+        loadingState: document.getElementById('loading-state'),
+        emptyState: document.getElementById('empty-state'),
+        searchInput: document.getElementById('search-input'),
+        totalCount: document.getElementById('total-count'),
+        visibleCount: document.getElementById('visible-count'),
+        lastUpdate: document.getElementById('last-update'),
+        themeToggle: document.getElementById('themeToggle'),
+        themeIcon: document.getElementById('themeIcon'),
+        arabicInput: document.getElementById('arabic'),
+        persianInput: document.getElementById('persian')
+    };
+
+    // ======================== وضعیت برنامه ========================
+    let vocabData = [];        // هر آیتم شامل { id, arabic, persian, normArabic, normPersian }
+    let currentSearchTerm = '';
+    let searchTimeout = null;
+    let isFetching = false;
+    let autoRefreshInterval = null;
+
+    // ======================== توابع کمکی عمومی ========================
+    function normalize(text) {
+        if (!text) return '';
+        return text
+            .replace(/ي/g, 'ی')
+            .replace(/ك/g, 'ک')
+            .trim()
+            .toLowerCase();
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function showMessage(text, type) {
+        elements.formMsg.textContent = text;
+        elements.formMsg.className = type;
+        elements.formMsg.style.display = 'block';
+        if (type === 'success') {
+            setTimeout(() => {
+                if (elements.formMsg.className === 'success') elements.formMsg.style.display = 'none';
+            }, 3500);
+        }
+    }
+
+    function updateStats(total, visible) {
+        elements.totalCount.textContent = total.toLocaleString('fa-IR');
+        elements.visibleCount.textContent = visible.toLocaleString('fa-IR');
+    }
+
+    function setLastUpdateTime() {
+        elements.lastUpdate.textContent = new Date().toLocaleTimeString('fa-IR');
+    }
+
+    // ======================== CSV Parser حرفه‌ای (مدیریت کوتیشن و کاماهای فارسی) ========================
+    function parseCSVRobust(csvText) {
+        // حذف BOM اگر وجود داشت
+        if (csvText.charCodeAt(0) === 0xFEFF) csvText = csvText.slice(1);
+        
+        const rows = [];
+        let currentRow = [];
+        let currentField = '';
+        let inQuotes = false;
+        let i = 0;
+        const length = csvText.length;
+        
+        while (i < length) {
+            const ch = csvText[i];
+            const nextCh = csvText[i + 1];
+            
+            if (inQuotes) {
+                if (ch === '"') {
+                    if (nextCh === '"') {
+                        // کاراکتر escaped "
+                        currentField += '"';
+                        i++;
+                    } else {
+                        // پایان نقل قول
+                        inQuotes = false;
+                    }
+                } else {
+                    currentField += ch;
+                }
+                i++;
+                continue;
+            }
+            
+            // خارج از نقل قول
+            if (ch === '"') {
+                inQuotes = true;
+                i++;
+                continue;
+            }
+            
+            if (ch === ',' || ch === '،') {   // پشتیبانی از کامای عربی/فارسی و انگلیسی
+                // پایان فیلد
+                currentRow.push(currentField.trim());
+                currentField = '';
+                i++;
+                continue;
+            }
+            
+            if (ch === '\n' || (ch === '\r' && nextCh === '\n')) {
+                // پایان ردیف
+                currentRow.push(currentField.trim());
+                if (currentRow.length > 0 && !(currentRow.length === 1 && currentRow[0] === '')) {
+                    rows.push(currentRow);
+                }
+                currentRow = [];
+                currentField = '';
+                if (ch === '\r') i++; // رد کردن \r در \r\n
+                i++;
+                continue;
+            }
+            
+            if (ch === '\r') {
+                currentRow.push(currentField.trim());
+                if (currentRow.length > 0 && !(currentRow.length === 1 && currentRow[0] === '')) {
+                    rows.push(currentRow);
+                }
+                currentRow = [];
+                currentField = '';
+                i++;
+                continue;
+            }
+            
+            currentField += ch;
+            i++;
+        }
+        
+        // آخرین فیلد / ردیف
+        if (currentField !== '' || currentRow.length > 0) {
+            currentRow.push(currentField.trim());
+            if (currentRow.length > 0 && !(currentRow.length === 1 && currentRow[0] === '')) {
+                rows.push(currentRow);
+            }
+        }
+        
+        if (rows.length === 0) return [];
+        
+        // حذف سطر هدر (اولین سطر)
+        const dataRows = rows.slice(1);
+        const result = [];
+        
+        for (let idx = 0; idx < dataRows.length; idx++) {
+            const row = dataRows[idx];
+            if (row.length >= 2) {
+                const arabicRaw = row[0] || '';
+                const persianRaw = row[1] || '';
+                if (arabicRaw.trim() !== '') {
+                    const normArabic = normalize(arabicRaw);
+                    const normPersian = normalize(persianRaw);
+                    result.push({
+                        id: idx + 1,
+                        arabic: arabicRaw,
+                        persian: persianRaw,
+                        normArabic: normArabic,
+                        normPersian: normPersian
+                    });
+                }
+            }
+        }
+        
+        // معکوس کردن برای نمایش جدیدترین اول (مانند نسخه قبل)
+        return result.reverse();
+    }
+
+    // ======================== رندر جدول با جستجوی جاری ========================
+    function getFilteredData() {
+        if (!currentSearchTerm) return vocabData;
+        const term = currentSearchTerm;
+        return vocabData.filter(item => 
+            item.normArabic.includes(term) || item.normPersian.includes(term)
+        );
+    }
+
+    function renderTable() {
+        const filtered = getFilteredData();
+        const tbody = elements.tableBody;
+        tbody.innerHTML = '';
+        
+        if (filtered.length === 0) {
+            elements.emptyState.style.display = 'block';
+            elements.loadingState.style.display = 'none';
+            updateStats(vocabData.length, 0);
+            return;
+        }
+        
+        elements.emptyState.style.display = 'none';
+        filtered.forEach((item, idx) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong style="color:var(--primary)">${(idx + 1).toLocaleString('fa-IR')}</strong></td>
+                <td><span class="arabic">${escapeHtml(item.arabic)}</span></td>
+                <td><span class="persian">${escapeHtml(item.persian)}</span></td>
+            `;
+            tbody.appendChild(row);
+        });
+        
+        updateStats(vocabData.length, filtered.length);
+    }
+
+    function showLoading(show) {
+        if (show) {
+            elements.loadingState.style.display = 'block';
+            elements.emptyState.style.display = 'none';
+            elements.tableBody.innerHTML = '';
+        } else {
+            elements.loadingState.style.display = 'none';
+            if (vocabData.length === 0) elements.emptyState.style.display = 'block';
+        }
+    }
+
+    function showTableError(message) {
+        elements.loadingState.style.display = 'none';
+        elements.emptyState.style.display = 'none';
+        elements.tableBody.innerHTML = `<tr class="error-row"><td colspan="3"><i class="fas fa-exclamation-triangle"></i> ${escapeHtml(message)}</td></tr>`;
+    }
+
+    // ======================== دریافت داده از سرور (رفع CORS + مدیریت خطا) ========================
+    async function fetchData() {
+        if (isFetching) return;
+        isFetching = true;
+        try {
+            showLoading(true);
+            const response = await fetch(CONFIG.sheetCSV);
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: خطا در دریافت اطلاعات`);
+            }
+            
+            const csvText = await response.text();
+            const parsed = parseCSVRobust(csvText);
+            vocabData = parsed;
+            renderTable();
+            setLastUpdateTime();
+            showLoading(false);
+        } catch (err) {
+            console.error('Fetch error:', err);
+            showLoading(false);
+            let userMsg = 'خطا در بارگذاری داده‌ها. اتصال اینترنت را بررسی کنید.';
+            if (err.message.includes('Failed to fetch')) userMsg = 'خطای شبکه یا CORS. امکان دریافت اطلاعات وجود ندارد.';
+            else if (err.message.includes('HTTP')) userMsg = err.message;
+            showTableError(userMsg);
+        } finally {
+            isFetching = false;
+        }
+    }
+
+    // ======================== ثبت لغت (حذف mode:no-cors + بررسی پاسخ) + آپدیت خوش‌بینانه ========================
+    async function submitVocab(arabicValue, persianValue) {
+        const formData = new FormData();
+        formData.append('Arabic', arabicValue);
+        formData.append('Persian', persianValue);
+        
+        try {
+            const response = await fetch(CONFIG.scriptURL, {
+                method: 'POST',
+                body: formData
+                // mode پیش‌فرض cors است => حذف no-cors
+            });
+            
+            if (!response.ok) {
+                let errorDetail = `خطای سرور (${response.status})`;
+                try {
+                    const text = await response.text();
+                    if (text) errorDetail += `: ${text.slice(0, 100)}`;
+                } catch(e) {}
+                throw new Error(errorDetail);
+            }
+            
+            // پاسخ موفق (هر چیزی که سرور برگرداند)
+            await response.text(); // consume
+            return { success: true };
+        } catch (err) {
+            console.error('Submit network error:', err);
+            let friendlyMsg = '❌ ثبت انجام نشد. خطا در ارتباط با سرور.';
+            if (err.message.includes('CORS')) friendlyMsg = '❌ خطای CORS: سرور اجازه ثبت نمی‌دهد. با پشتیبان تماس بگیرید.';
+            else if (err.message.includes('خطای سرور')) friendlyMsg = err.message;
+            return { success: false, error: friendlyMsg };
+        }
+    }
+
+    // آپدیت خوش‌بینانه: افزودن لغت به ابتدای جدول بدون منتظر ماندن برای رفرش کامل
+    function optimisticAddItem(arabic, persian) {
+        const normArabic = normalize(arabic);
+        const normPersian = normalize(persian);
+        const newItem = {
+            id: Date.now(),
+            arabic: arabic,
+            persian: persian,
+            normArabic: normArabic,
+            normPersian: normPersian
+        };
+        vocabData.unshift(newItem);
+        renderTable();        // بازتاب فوری
+        // پس‌زمینه: همگام‌سازی کامل با سرور (بدون مسدود کردن UI)
+        fetchData().catch(e => console.warn('background sync error', e));
+    }
+
+    // ======================== مدیریت ارسال فرم ========================
+    async function handleFormSubmit(e) {
+        e.preventDefault();
+        const form = elements.form;
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+        
+        const arabicVal = elements.arabicInput.value.trim();
+        const persianVal = elements.persianInput.value.trim();
+        if (!arabicVal || !persianVal) return;
+        
+        // وضعیت بارگذاری دکمه
+        elements.submitBtn.disabled = true;
+        elements.submitBtn.classList.add('loading');
+        showMessage('', '');
+        
+        const result = await submitVocab(arabicVal, persianVal);
+        
+        if (result.success) {
+            showMessage('✅ لغت با موفقیت ثبت شد!', 'success');
+            form.reset();
+            // آپدیت خوش‌بینانه: داده جدید به جدول اضافه می‌شود بدون ریلود کامل
+            optimisticAddItem(arabicVal, persianVal);
+        } else {
+            showMessage(result.error || '❌ خطا در ثبت! دوباره تلاش کنید.', 'error');
+        }
+        
+        elements.submitBtn.disabled = false;
+        elements.submitBtn.classList.remove('loading');
+    }
+
+    // ======================== دبانس جستجو ========================
+    function setupSearchDebounce() {
+        const searchHandler = () => {
+            const rawTerm = elements.searchInput.value;
+            currentSearchTerm = normalize(rawTerm);
+            renderTable();
+        };
+        
+        elements.searchInput.addEventListener('input', () => {
+            if (searchTimeout) clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(searchHandler, 300);
+        });
+    }
+
+    // ======================== مدیریت تم (تاریک/روشن) ========================
+    function initTheme() {
+        const saved = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            elements.themeIcon.className = 'fas fa-sun';
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+            elements.themeIcon.className = 'fas fa-moon';
+        }
+    }
+    
+    function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+            document.documentElement.removeAttribute('data-theme');
+            elements.themeIcon.className = 'fas fa-moon';
+            localStorage.setItem('theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            elements.themeIcon.className = 'fas fa-sun';
+            localStorage.setItem('theme', 'dark');
+        }
+    }
+    
+    // ======================== راه‌اندازی خودکار با تاخیر ۲ دقیقه (120000ms) ========================
+    function startAutoRefresh() {
+        if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+        autoRefreshInterval = setInterval(() => {
+            fetchData().catch(err => console.warn('auto-refresh error', err));
+        }, 120000);  // 2 دقیقه
+    }
+    
+    // ======================== مقداردهی اولیه ========================
+    function init() {
+        initTheme();
+        elements.themeToggle.addEventListener('click', toggleTheme);
+        elements.form.addEventListener('submit', handleFormSubmit);
+        setupSearchDebounce();
+        fetchData().then(() => {
+            startAutoRefresh();
+        }).catch(() => {
+            startAutoRefresh(); // حتی با خطا، بازه زمانی تنظیم شود
+        });
+        
+        // میانبر Ctrl+Enter برای ثبت
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                elements.form.requestSubmit();
+            }
+        });
+    }
+    
+    // اجرای برنامه
+    init();
+</script>
+</body>
+</html>
